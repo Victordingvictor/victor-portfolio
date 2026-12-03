@@ -4,14 +4,15 @@ const colors=['#FF2424','#009DFF','#FFCC00'];
 let w,h,rays=[],obstacles=[],last=0;
 function layout(){
  const b=hero.getBoundingClientRect();
- obstacles=[...copy.children].map(el=>{
+ obstacles=[...copy.children,...hero.querySelectorAll('.scroll-cue')].map(el=>{
  const range=document.createRange();range.selectNodeContents(el);
- const q=range.getBoundingClientRect();
+ const q=el.classList.contains('scroll-cue')?el.getBoundingClientRect():range.getBoundingClientRect();
  return {l:q.left-b.left-18,r:q.right-b.left+18,t:q.top-b.top-15,b:q.bottom-b.top+15};
  });
 }
 function inside(x,y){return obstacles.some(o=>x>o.l&&x<o.r&&y>o.t&&y<o.b);}
 function resize(){
+ document.documentElement.style.setProperty('--home-header-height',document.querySelector('header').offsetHeight+'px');
  w=hero.clientWidth;h=hero.clientHeight;
  const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
  layout();rays=[];
