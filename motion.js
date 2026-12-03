@@ -43,7 +43,7 @@ function advance(p,dist){
 function draw(now=0){
  const dt=last?Math.min((now-last)/16.67,2):1;last=now;
  ctx.clearRect(0,0,w,h);
- for(const p of rays){if(!reduced.matches)advance(p,1.5*dt);ctx.beginPath();ctx.moveTo(p.trail[0].x,p.trail[0].y);for(const q of p.trail.slice(1))ctx.lineTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=p.c;ctx.lineWidth=1;ctx.stroke();}
+ for(const p of rays){if(!reduced.matches)advance(p,1.5*dt);ctx.beginPath();ctx.moveTo(p.trail[0].x,p.trail[0].y);for(const q of p.trail.slice(1))ctx.lineTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=p.c;ctx.lineWidth=2;ctx.stroke();}
  if(!reduced.matches)requestAnimationFrame(draw);
 }
 resize();window.addEventListener('resize',()=>{resize();if(reduced.matches)draw();});document.fonts.ready.then(()=>{resize();if(reduced.matches)draw();});draw();
