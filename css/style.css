@@ -101,3 +101,14 @@ main .feature figure img { border-radius: 18px !important; display: block; }
 .reveal-grid article:hover img{transform:none;}
 @media(hover:none),(pointer:coarse){.reveal-mask{display:none;}}
 @media(prefers-reduced-motion:reduce){.reveal-mask{transition:none;}}
+
+/* Equal-sized four-project row */
+.grid.reveal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start;}
+.grid.reveal-grid > article{grid-column:auto!important;min-width:0;width:100%;}
+.grid.reveal-grid figure{margin:0;width:100%;}
+.grid.reveal-grid .reveal-cover{aspect-ratio:1;}
+.grid.reveal-grid .reveal-cover img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;}
+.reveal-3 .reveal-mask{background:#171717;}
+.reveal-3 .reveal-mask i{clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%);}
+@media(max-width:700px){.grid.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}}
+@media(max-width:380px){.grid.reveal-grid{grid-template-columns:1fr;}}
