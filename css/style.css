@@ -63,3 +63,7 @@ footer {background:white;border-top:1px solid #ddd;padding:24px 5%;color:#555;}
 
 /* Homepage portrait: soft corners */
 main:has(> .hero) .feature img { border-radius: 20px; }
+
+/* Homepage portrait: softly rounded corners */
+main .feature figure { border-radius: 18px; overflow: hidden; }
+main .feature figure img { border-radius: 18px !important; display: block; }
