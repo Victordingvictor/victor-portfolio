@@ -14,7 +14,7 @@ function resize(){
   lines=Array.from({length:w<600?13:25},(_,i)=>{
     const a=[0,Math.PI/4,Math.PI/2,Math.PI*3/4][i%4];
     const l=Math.min(w*.32, h*.48, 85+Math.random()*210);
-    return {x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,a,l,c:colors[i%3],weight:i%5===0?3:1.8};
+    return {x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,a,l,c:colors[i%3],weight:1};
   });
 }
 function draw(now=0){
