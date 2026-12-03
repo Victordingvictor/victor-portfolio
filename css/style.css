@@ -60,3 +60,6 @@ footer {background:white;border-top:1px solid #ddd;padding:24px 5%;color:#555;}
 @media(max-width:900px){.hero {min-height:68vh;}.grid {gap:32px 20px;}}
 @media(max-width:600px){nav {min-height:0;gap:12px;} .hero {min-height:62vh;} .hero-copy h1 {font-size:clamp(44px,13vw,78px);} .feature {gap:24px;padding:5vh 0;} .grid {gap:28px;} .heading {padding:5vh 0 3vh;}}
 @media(prefers-reduced-motion:reduce){.heading,.hero-copy h1 {animation:none;}.grid img {transition:none;}}
+
+/* Homepage portrait: soft corners */
+main:has(> .hero) .feature img { border-radius: 20px; }
