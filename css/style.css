@@ -89,3 +89,15 @@ main .feature figure img { border-radius: 18px !important; display: block; }
 #about-preview{scroll-margin-top:var(--home-header-height,73px);}
 @media(prefers-reduced-motion:no-preference){html:has(#motion){scroll-behavior:smooth;}}
 @media(prefers-reduced-motion:reduce){.scroll-shapes i{animation:none;}}
+
+/* Geometric reveal — selected work */
+.reveal-cover{position:relative;overflow:hidden;aspect-ratio:16/9;}
+.reveal-cover img{width:100%;height:100%;object-fit:contain;}
+.reveal-mask{position:absolute;inset:0;display:grid;place-items:center;background:#FF2424;transition:transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none;}
+.reveal-mask i{display:block;width:clamp(28px,5vw,64px);aspect-ratio:1;background:white;}
+.reveal-1 .reveal-mask{background:#009DFF;}.reveal-1 .reveal-mask i{border-radius:50%;}
+.reveal-2 .reveal-mask{background:#FFCC00;}.reveal-2 .reveal-mask i{clip-path:polygon(50% 0,100% 100%,0 100%);}
+.reveal-grid article:hover .reveal-mask,.reveal-grid article:focus-within .reveal-mask{transform:translateY(-101%);}
+.reveal-grid article:hover img{transform:none;}
+@media(hover:none),(pointer:coarse){.reveal-mask{display:none;}}
+@media(prefers-reduced-motion:reduce){.reveal-mask{transition:none;}}
