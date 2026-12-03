@@ -19,9 +19,9 @@ function resize(){
  let x,y;for(let j=0;j<100;j++){x=2+Math.random()*(w-4);y=2+Math.random()*(h-4);if(!inside(x,y))break;}
  if(inside(x,y))continue;
  const a=Math.random()*Math.PI*2;
- rays.push({x,y,vx:Math.cos(a),vy:Math.sin(a),c:colors[i%3],trail:[{x,y}],length:100+Math.random()*170});
+ rays.push({x,y,vx:Math.cos(a),vy:Math.sin(a),c:colors[Math.floor(Math.random()*colors.length)],trail:[{x,y}],length:45+Math.random()*355});
  }
- for(let i=0;i<150;i++)for(const p of rays)advance(p,1.4);
+ for(let i=0;i<300;i++)for(const p of rays)advance(p,1.4);
 }
 function advance(p,dist){
  for(let k=0;k<8&&dist>0.0001;k++){
