@@ -75,3 +75,17 @@ main .feature figure img { border-radius: 18px !important; display: block; }
  button, button *, .button, .button *, [role="button"], [role="button"] *, .grid article > a, .grid article > a * { cursor: url("../img/cursor-circle.svg") 7 7, pointer !important; }
  input, textarea, [contenteditable="true"] { cursor: text !important; }
 }
+
+/* Full viewport homepage and geometric scroll cue */
+.hero:has(#motion){min-height:calc(100vh - 73px);min-height:calc(100svh - var(--home-header-height,73px));}
+.scroll-cue{position:absolute;right:12px;bottom:24px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;text-decoration:none!important;}
+.scroll-shapes{display:flex;align-items:center;gap:8px;height:28px;}
+.scroll-shapes i{display:block;width:14px;height:14px;animation:shape-hop 1.5s infinite ease-in-out;}
+.scroll-shapes i:nth-child(1){background:#009DFF;border-radius:50%;}
+.scroll-shapes i:nth-child(2){background:#FF2424;animation-delay:.15s;}
+.scroll-shapes i:nth-child(3){background:#FFCC00;clip-path:polygon(50% 0,100% 100%,0 100%);animation-delay:.3s;}
+.scroll-cue small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+@keyframes shape-hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
+#about-preview{scroll-margin-top:var(--home-header-height,73px);}
+@media(prefers-reduced-motion:no-preference){html:has(#motion){scroll-behavior:smooth;}}
+@media(prefers-reduced-motion:reduce){.scroll-shapes i{animation:none;}}
