@@ -18,7 +18,7 @@ function resize(){
  for(let i=0;i<(w<600?7:13);i++){
  let x,y;for(let j=0;j<100;j++){x=2+Math.random()*(w-4);y=2+Math.random()*(h-4);if(!inside(x,y))break;}
  if(inside(x,y))continue;
- const a=(i%4)*Math.PI/2+Math.PI/4;
+ const a=Math.random()*Math.PI*2;
  rays.push({x,y,vx:Math.cos(a),vy:Math.sin(a),c:colors[i%3],trail:[{x,y}],length:100+Math.random()*170});
  }
  for(let i=0;i<150;i++)for(const p of rays)advance(p,1.4);
@@ -35,7 +35,7 @@ function advance(p,dist){
  if(p.vy){const s=(y-p.y)/p.vy,xx=p.x+s*p.vx;if(s>=-0.000001&&xx>=o.l&&xx<=o.r)hit(s,'y');}
  }
  p.x+=p.vx*t;p.y+=p.vy*t;dist-=t;
- if(axis){p.trail.push({x:p.x,y:p.y});if(axis.includes('x'))p.vx=-p.vx;if(axis.includes('y'))p.vy=-p.vy;p.x+=p.vx*.001;p.y+=p.vy*.001;}else break;
+ if(axis){p.trail.push({x:p.x,y:p.y});if(axis.includes('x'))p.vx=-p.vx;if(axis.includes('y'))p.vy=-p.vy;const angle=Math.atan2(p.vy,p.vx)+(Math.random()-.5)*.65;const nx=Math.cos(angle),ny=Math.sin(angle);if((!axis.includes('x')||nx*p.vx>0)&&(!axis.includes('y')||ny*p.vy>0)){p.vx=nx;p.vy=ny;}p.x+=p.vx*.001;p.y+=p.vy*.001;}else break;
  }
  let remain=p.length,prev={x:p.x,y:p.y};
  for(let i=p.trail.length-1;i>=0;i--){const q=p.trail[i],d=Math.hypot(q.x-prev.x,q.y-prev.y);if(d>remain){const s=remain/d;p.trail[i]={x:prev.x+(q.x-prev.x)*s,y:prev.y+(q.y-prev.y)*s};p.trail.splice(0,i);break;}remain-=d;prev=q;}
